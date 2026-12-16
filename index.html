@@ -105,9 +105,11 @@
          Anónima (sin data-anonima="no"): hora redondeada y textos sanitizados.
          data-sin-extras: el Modelo B define sus opciones exactas; «Otro» solo donde lo prevé.
          La pregunta de género va en el lugar 3, como indica el modelo (data-insertar-genero).
-         data-endpoint: misma aplicación web de Apps Script que el Modelo A; las respuestas
-         van a su propia hoja de la planilla (ver apps-script/). -->
-    <form class="encuesta" id="encuesta" data-encuesta="cierre-ciclo-anual-{anio}-modelo-b" data-version="3" data-sin-extras data-endpoint="https://script.google.com/macros/s/AKfycbzydDiARwQO3ILR4zMi-YoPi7rcQFeBrekSxghI2_WebVqLbgr4xZQdULRFiOzu9FqPsw/exec" novalidate>
+         data-endpoint VACÍO = MODO REVISIÓN: se puede completar y enviar, pero no se guarda nada.
+         Para publicarla de verdad, poner la URL /exec de la aplicación web de Apps Script de la
+         planilla (la misma que el relevamiento; esta encuesta va a la hoja «Cierre anual 2026»)
+         y actualizar el script en Apps Script (ver LEEME). -->
+    <form class="encuesta" id="encuesta" data-encuesta="cierre-ciclo-anual-{anio}-modelo-b" data-version="3" data-sin-extras data-endpoint="" novalidate>
 
       <!-- ===== BLOQUE 1 · PERFIL ===== -->
       <section class="seccion" aria-labelledby="b1-titulo">

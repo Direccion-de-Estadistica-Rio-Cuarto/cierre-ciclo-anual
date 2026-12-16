@@ -42,6 +42,10 @@ libres se envían sin correos ni números de documento (se reemplazan). Los resu
 solo con 5 respuestas o más por corte.
 
 ## Respuestas (Google Sheets)
+**Estado actual: modo revisión.** El `<form>` de `index.html` tiene `data-endpoint=""`: la encuesta se
+puede completar y enviar para revisarla, pero las respuestas no se guardan en ningún lado. Cuando el
+área la apruebe, poner ahí la URL `/exec` de la aplicación web y actualizar el script (abajo).
+
 El formulario envía cada respuesta a la aplicación web de Apps Script de la planilla
 (`data-endpoint` en el `<form>`), la misma que usa el relevamiento de necesidades. El script escribe
 cada encuesta en su propia hoja: esta va a **«Cierre anual 2026»**.
