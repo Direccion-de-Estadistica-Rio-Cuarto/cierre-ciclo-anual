@@ -5,7 +5,8 @@
 
    · P4: Secretaría / Subsecretaría, desde el organigrama (mismo archivo que el
      Modelo A). Desde la versión 3.1 no se pregunta la Dirección o Área.
-   · P19: catálogo único de temas (mismo que el Modelo A) + «Otro (especificar)».
+   · P19: catálogo único de temas (mismo que el Modelo A), sin «Otro»: lo
+     específico se detalla en la 19.1.
    · 19.1: si elige E1.1, lista con «Agregar otra» (hasta 3), como la 6.1 del
      Modelo A.
    ========================================================================== */
@@ -32,7 +33,7 @@
   function cargarCabecera() { var u = UNIDADES[selSec.value]; cabecera.value = u ? u.secretaria : ''; }
   selSec.addEventListener('change', cargarCabecera);
 
-  /* ---------- P19: catálogo único + «Otro (especificar)» -------------------- */
+  /* ---------- P19: catálogo único (sin «Otro») ----------------------------- */
   var CATALOGO = window.CATALOGO_CAPACITACION || [];
   $$('[data-catalogo]').forEach(function (cont) {
     var nombre = cont.dataset.catalogo;
@@ -43,10 +44,7 @@
             return '<label class="opcion' + (t[0].charAt(0) === 'E' ? ' opcion--ancha' : '') + '"><input type="checkbox" name="' + nombre + '" value="' + t[0] + '"> ' + esc(t[1]) + '</label>';
           }).join('') + '</div>';
       }).join('');
-    }).join('') +
-    '<p class="catalogo__eje">Otro tema</p><div class="catalogo__temas">' +
-      '<label class="opcion opcion--otro opcion--ancha"><input type="checkbox" name="' + nombre + '" value="otro"> Otro (especificar)' +
-      '<input class="campo" type="text" name="' + nombre + '_otro" data-otro-texto aria-label="Especificá qué otro tema" placeholder="¿Qué tema?" maxlength="200"></label></div>';
+    }).join('');
   });
 
   /* ---------- 19.1: lista con «Agregar otra» (hasta 3) ---------------------- */
