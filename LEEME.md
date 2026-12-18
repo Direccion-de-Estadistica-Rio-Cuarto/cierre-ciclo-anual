@@ -61,16 +61,21 @@ solo con 5 respuestas o más por corte.
 
 ## Respuestas (Google Sheets)
 **Estado actual: modo revisión.** El `<form>` de `index.html` tiene `data-endpoint=""`: la encuesta se
-puede completar y enviar para revisarla, pero las respuestas no se guardan en ningún lado. Cuando el
-área la apruebe, poner ahí la URL `/exec` de la aplicación web y actualizar el script (abajo).
+puede completar y enviar para revisarla, pero las respuestas no se guardan en ningún lado.
 
-El formulario envía cada respuesta a la aplicación web de Apps Script de la planilla
-(`data-endpoint` en el `<form>`), la misma que usa el relevamiento de necesidades. El script escribe
-cada encuesta en su propia hoja: esta va a **«Cierre anual 2026»**.
+Esta encuesta tiene **su propia planilla**, separada del relevamiento de necesidades y del tablero.
+Para conectarla:
 
-Para que eso funcione, en Apps Script tiene que estar la versión de `apps-script/recibir-respuestas.gs`
-de este repositorio: pegarla, guardar y **Implementar → Gestionar implementaciones → editar →
-Versión: Nueva versión → Implementar** (la URL `/exec` no cambia).
+1. Crear una planilla nueva de Google Sheets → **Extensiones → Apps Script**.
+2. Pegar `apps-script/recibir-respuestas.gs` en lugar del código de ejemplo y guardar.
+3. **Implementar → Nueva implementación → Aplicación web**, «Ejecutar como: tu cuenta» y
+   «Quién tiene acceso: Cualquier usuario».
+4. Poner la URL `/exec` en `data-endpoint` del `<form>` de `index.html`.
+
+Las respuestas van a la hoja **«Respuestas»**, una fila por persona, con las columnas en el orden
+del formulario (lista `COLUMNAS` del script). El script rechaza envíos de otras encuestas.
+Si se cambia el script: **Implementar → Gestionar implementaciones → editar → Versión: Nueva versión
+→ Implementar** (la URL `/exec` no cambia).
 
 ## Organigrama
 Si cambia el organigrama, desde la carpeta del repositorio (requiere `pip install openpyxl`):
