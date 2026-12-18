@@ -60,8 +60,9 @@ libres se envían sin correos ni números de documento (se reemplazan). Los resu
 solo con 5 respuestas o más por corte.
 
 ## Respuestas (Google Sheets)
-**Estado actual: modo revisión.** El `<form>` de `index.html` tiene `data-endpoint=""`: la encuesta se
-puede completar y enviar para revisarla, pero las respuestas no se guardan en ningún lado.
+**Estado actual: conectada.** El `<form>` de `index.html` tiene en `data-endpoint` la URL `/exec` de la
+aplicación web de la planilla de esta encuesta: cada envío se guarda como una fila. (Con
+`data-endpoint=""` vuelve al modo revisión: se puede completar y enviar, pero no se guarda nada.)
 
 Esta encuesta tiene **su propia planilla**, separada del relevamiento de necesidades y del tablero.
 Para conectarla:
