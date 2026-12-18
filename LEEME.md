@@ -2,7 +2,8 @@
 
 Encuesta anónima de cierre de ciclo anual para todo el personal del municipio (planta, contratados,
 cooperativas y locaciones) · Departamento de Capacitación (RRHH) · Dirección General de Estadísticas,
-Control de Calidad y Procesos. Versión 3 del modelo, validada.
+Control de Calidad y Procesos. Versión 3.1 del modelo: el borrador 3 validado más las modificaciones
+que pidió el área (ver «Cambios de la versión 3.1»).
 
 Usa el mismo sistema de diseño que los tableros de Datos Río Cuarto y que el
 [Relevamiento de necesidades de capacitación](https://github.com/Direccion-de-Estadistica-Rio-Cuarto/capacitacion-necesidades).
@@ -11,9 +12,9 @@ Usa el mismo sistema de diseño que los tableros de Datos Río Cuarto y que el
 index.html                     ← la encuesta (es lo que abre el sitio en GitHub Pages)
 css/                           ← estilos, colores y fuente Google Sans
 js/encuesta.js                 ← lógica común: bloques, validación, condicionales, envío
-js/encuesta-cierre-anual.js    ← lo propio de esta encuesta (P4, P5 y P23)
-js/organigrama.js              ← áreas para P4 y P5 (generado desde el organigrama en Excel)
-js/catalogo-capacitacion.js    ← catálogo único de temas (P23), el mismo que el relevamiento
+js/encuesta-cierre-anual.js    ← lo propio de esta encuesta (P4, P19 y 19.1)
+js/organigrama.js              ← secretarías para P4 (generado desde el organigrama en Excel)
+js/catalogo-capacitacion.js    ← catálogo único de temas (P19), el mismo que el relevamiento
 assets/                        ← fuente, escudos, firmas y el PDF del Decreto 1681/2023
 apps-script/recibir-respuestas.gs ← recibe las respuestas en la planilla de Google Sheets
 herramientas/organigrama-a-js.py  ← regenera js/organigrama.js si cambia el organigrama
@@ -23,18 +24,35 @@ herramientas/organigrama-a-js.py  ← regenera js/organigrama.js si cambia el or
 `<meta name="anio" content="2026">` en `index.html` es el año del ciclo; el de la oferta siguiente
 (2027) se calcula solo.
 
+## Cambios de la versión 3.1
+Modificaciones solicitadas por el área sobre el borrador 3 (numeración del borrador 3 → versión 3.1):
+
+| Borrador 3 | Cambio | Versión 3.1 |
+|---|---|---|
+| P5 (Dirección o Área) | Se quitó: pedir secretaría y área resta anonimato. Los cortes llegan hasta secretaría | Eliminada; la numeración se corre |
+| P13 (condiciones de aplicación) | Se quitó la opción «Cursé dentro del horario laboral» | P11 |
+| P15 (recuadro informativo) | Nuevo texto: regla de los 5 puntos por año en períodos de tres años y tabla del art. 7° | P13 |
+| P23 (temas 2027) | Nuevo enunciado: «Elegí hasta 3 temas en los que necesitás capacitarte en 2027» | P19 |
+| P23, módulo E | Quien elige E1.1 indica en qué necesita capacitarse (hasta 3, con «Agregar otra»; obligatoria) | 19.1 (nueva) |
+| P10, P20 y P22 | Se numeran según la pregunta de la que dependen | 7.1, 17.1 y 18.1 |
+
+Los nombres de las columnas de la planilla siguen la numeración nueva (`p05_nivel`, `p07_internas`,
+`p07_1_motivo_no`, … `p19_temas`, `p19_1_especificas`, `p20_modalidad`, `p21_comentario`).
+El envío lleva `version: "3.1"`.
+
 ## Recorridos
-- Siempre: P1 a P9, P18, P23, P24 y P25.
-- P10 si P8 = B o C (hasta 3 motivos).
-- Bloques 3 y 4 (P11 a P13) si P8 = A. En P11, «Sumar puntos para la carrera administrativa» solo
+- Siempre: P1 a P8, P16, P19, P20 y P21.
+- 7.1 si P7 = B o C (hasta 3 motivos).
+- Bloques 3 y 4 (P9 a P11) si P7 = A. En P9, «Sumar puntos para la carrera administrativa» solo
   aparece para planta permanente.
-- Bloque 5 (carrera administrativa) si P1 = Planta permanente; P15 y P16 si P14 = Sí.
-  Si P15 = «No lo conozco», se muestra un recuadro informativo: **texto a validar por Capacitación**
-  contra la Ordenanza N° 1232/19 y el Decreto N° 1212/2022.
-- Bloque 6 (P17) si P9 = Sí.
-- Bloque 8 (P19 a P22) si P8 = A o B; P20 si P19 es Regular o peor; P22 si P21 es En desacuerdo o
+- Bloque 5 (carrera administrativa) si P1 = Planta permanente; P13 y P14 si P12 = Sí.
+  Si P13 = «No lo conozco», se muestra un recuadro informativo con la regla de los 5 puntos por año
+  y la tabla de puntaje del art. 7° (Ordenanza N° 1232/19 y Decreto N° 1212/2022).
+- Bloque 6 (P15) si P8 = Sí.
+- Bloque 8 (P17 y P18) si P7 = A o B; 17.1 si P17 es Regular o peor; 18.1 si P18 es En desacuerdo o
   Totalmente en desacuerdo.
-- P25 es obligatoria si P19 es Regular o peor; si no, opcional.
+- 19.1 si en P19 se elige E1.1 (capacitaciones específicas del área de trabajo).
+- P21 es obligatoria si P17 es Regular o peor; si no, opcional.
 
 ## Anonimato
 No se pide nombre, mail ni cuenta. Al enviar, la hora se redondea a la hora en punto y los textos
