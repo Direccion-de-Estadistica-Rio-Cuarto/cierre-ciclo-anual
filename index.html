@@ -105,11 +105,10 @@
          Anónima (sin data-anonima="no"): hora redondeada y textos sanitizados.
          data-sin-extras: el Modelo B define sus opciones exactas; «Otro» solo donde lo prevé.
          La pregunta de género va en el lugar 3, como indica el modelo (data-insertar-genero).
-         data-endpoint VACÍO = MODO REVISIÓN: se puede completar y enviar, pero no se guarda nada.
-         Para publicarla de verdad, poner la URL /exec de la aplicación web de Apps Script de la
-         planilla (la misma que el relevamiento; esta encuesta va a la hoja «Cierre anual 2026»)
-         y actualizar el script en Apps Script (ver LEEME). -->
-    <form class="encuesta" id="encuesta" data-encuesta="cierre-ciclo-anual-{anio}-modelo-b" data-version="3" data-sin-extras data-endpoint="" novalidate>
+         data-endpoint: URL /exec de la aplicación web de Apps Script de la planilla PROPIA de esta
+         encuesta (hoja «Respuestas»; script en apps-script/recibir-respuestas.gs, ver LEEME).
+         Vacío = modo revisión: se puede completar y enviar, pero no se guarda nada. -->
+    <form class="encuesta" id="encuesta" data-encuesta="cierre-ciclo-anual-{anio}-modelo-b" data-version="3.1" data-sin-extras data-endpoint="https://script.google.com/macros/s/AKfycbyvsJgm3Bt0WCBpAPtdcUD7Cgti2wIvbA0p6j1_WFyZnfEqhr9r_Niva54G2yS7pnEO/exec" novalidate>
 
       <!-- ===== BLOQUE 1 · PERFIL ===== -->
       <section class="seccion" aria-labelledby="b1-titulo">
@@ -154,32 +153,27 @@
           <input type="hidden" id="p04-cabecera" name="p04_secretaria_cabecera">
         </div>
 
-        <div class="pregunta" data-mostrar-si="p04_secretaria" data-requerida hidden>
-          <label class="pregunta__enunciado" for="p05">¿En qué Dirección o Área?</label>
-          <select class="campo" id="p05" name="p05_area" required></select>
-          <div class="otro-detalle" hidden><label class="texto-chico" for="p05-otro">Especificá cuál</label>
-            <input class="campo" id="p05-otro" type="text" name="p05_area_otro" data-otro-texto maxlength="150"></div>
-        </div>
+        <!-- v3.1: se quitó la pregunta de Dirección o Área (restaba anonimato). Los cortes llegan hasta secretaría. -->
 
         <fieldset class="pregunta" data-requerida>
           <legend>¿Cuál es tu nivel jerárquico?</legend>
           <div class="opciones opciones--2col">
-            <label class="opcion"><input type="radio" name="p06_nivel" value="sin_personal"> Sin personal a cargo</label>
-            <label class="opcion"><input type="radio" name="p06_nivel" value="jefe_division"> Jefe/a de división u otro</label>
-            <label class="opcion"><input type="radio" name="p06_nivel" value="jefe_departamento"> Jefe/a de departamento</label>
-            <label class="opcion"><input type="radio" name="p06_nivel" value="subdirector"> Subdirector/a</label>
-            <label class="opcion"><input type="radio" name="p06_nivel" value="director_superior"> Director/a o superior</label>
+            <label class="opcion"><input type="radio" name="p05_nivel" value="sin_personal"> Sin personal a cargo</label>
+            <label class="opcion"><input type="radio" name="p05_nivel" value="jefe_division"> Jefe/a de división u otro</label>
+            <label class="opcion"><input type="radio" name="p05_nivel" value="jefe_departamento"> Jefe/a de departamento</label>
+            <label class="opcion"><input type="radio" name="p05_nivel" value="subdirector"> Subdirector/a</label>
+            <label class="opcion"><input type="radio" name="p05_nivel" value="director_superior"> Director/a o superior</label>
           </div>
         </fieldset>
 
         <fieldset class="pregunta" data-requerida>
           <legend>¿Cuántos años de antigüedad tenés en el municipio?</legend>
           <div class="opciones opciones--2col">
-            <label class="opcion"><input type="radio" name="p07_antiguedad" value="menos_2"> Menos de 2</label>
-            <label class="opcion"><input type="radio" name="p07_antiguedad" value="2_5"> De 2 a 5</label>
-            <label class="opcion"><input type="radio" name="p07_antiguedad" value="6_10"> De 6 a 10</label>
-            <label class="opcion"><input type="radio" name="p07_antiguedad" value="11_20"> De 11 a 20</label>
-            <label class="opcion"><input type="radio" name="p07_antiguedad" value="mas_20"> Más de 20</label>
+            <label class="opcion"><input type="radio" name="p06_antiguedad" value="menos_2"> Menos de 2</label>
+            <label class="opcion"><input type="radio" name="p06_antiguedad" value="2_5"> De 2 a 5</label>
+            <label class="opcion"><input type="radio" name="p06_antiguedad" value="6_10"> De 6 a 10</label>
+            <label class="opcion"><input type="radio" name="p06_antiguedad" value="11_20"> De 11 a 20</label>
+            <label class="opcion"><input type="radio" name="p06_antiguedad" value="mas_20"> Más de 20</label>
           </div>
         </fieldset>
       </section>
@@ -194,39 +188,40 @@
         <fieldset class="pregunta" data-requerida>
           <legend>Este año, respecto de las capacitaciones internas del municipio (las que organiza Capacitación):</legend>
           <div class="opciones">
-            <label class="opcion"><input type="radio" name="p08_internas" value="a"> Hice al menos una</label>
-            <label class="opcion"><input type="radio" name="p08_internas" value="b"> No hice ninguna, pero conozco la oferta</label>
-            <label class="opcion"><input type="radio" name="p08_internas" value="c"> No hice ninguna y no conozco la oferta</label>
+            <label class="opcion"><input type="radio" name="p07_internas" value="a"> Hice al menos una</label>
+            <label class="opcion"><input type="radio" name="p07_internas" value="b"> No hice ninguna, pero conozco la oferta</label>
+            <label class="opcion"><input type="radio" name="p07_internas" value="c"> No hice ninguna y no conozco la oferta</label>
+          </div>
+        </fieldset>
+
+        <!-- 7.1 -->
+        <fieldset class="pregunta" data-subpregunta data-mostrar-si="p07_internas=b|c" data-requerida data-max="3" hidden>
+          <legend>¿Cuáles fueron los motivos principales por los que no hiciste capacitaciones internas?</legend>
+          <p class="pregunta__ayuda">Seleccioná hasta 3 opciones.</p>
+          <div class="opciones">
+            <label class="opcion"><input type="checkbox" name="p07_1_motivo_no" value="no_conocia"> No conocía la oferta</label>
+            <label class="opcion"><input type="checkbox" name="p07_1_motivo_no" value="temas"> Los temas no se ajustan a mi tarea o intereses</label>
+            <label class="opcion"><input type="checkbox" name="p07_1_motivo_no" value="horario"> Horario o carga de trabajo</label>
+            <label class="opcion"><input type="checkbox" name="p07_1_motivo_no" value="modalidad"> Modalidad o traslado</label>
+            <label class="opcion"><input type="checkbox" name="p07_1_motivo_no" value="cupo"> No conseguí cupo</label>
+            <label class="opcion"><input type="checkbox" name="p07_1_motivo_no" value="autorizacion"> No tuve autorización o reemplazo en el servicio</label>
+            <label class="opcion"><input type="checkbox" name="p07_1_motivo_no" value="no_necesito"> No lo necesito o no me interesa</label>
+            <label class="opcion opcion--otro"><input type="checkbox" name="p07_1_motivo_no" value="otro"> Otro (especificar)
+              <input class="campo" type="text" name="p07_1_motivo_no_otro" data-otro-texto aria-label="Especificá el motivo" placeholder="¿Cuál?" maxlength="200"></label>
           </div>
         </fieldset>
 
         <fieldset class="pregunta" data-requerida>
           <legend>¿Hiciste capacitaciones externas este año (fuera del municipio)?</legend>
           <div class="opciones opciones--2col">
-            <label class="opcion"><input type="radio" name="p09_externas" value="si"> Sí</label>
-            <label class="opcion"><input type="radio" name="p09_externas" value="no"> No</label>
-          </div>
-        </fieldset>
-
-        <fieldset class="pregunta" data-mostrar-si="p08_internas=b|c" data-requerida data-max="3" hidden>
-          <legend>¿Cuáles fueron los motivos principales por los que no hiciste capacitaciones internas?</legend>
-          <p class="pregunta__ayuda">Seleccioná hasta 3 opciones.</p>
-          <div class="opciones">
-            <label class="opcion"><input type="checkbox" name="p10_motivo_no" value="no_conocia"> No conocía la oferta</label>
-            <label class="opcion"><input type="checkbox" name="p10_motivo_no" value="temas"> Los temas no se ajustan a mi tarea o intereses</label>
-            <label class="opcion"><input type="checkbox" name="p10_motivo_no" value="horario"> Horario o carga de trabajo</label>
-            <label class="opcion"><input type="checkbox" name="p10_motivo_no" value="modalidad"> Modalidad o traslado</label>
-            <label class="opcion"><input type="checkbox" name="p10_motivo_no" value="cupo"> No conseguí cupo</label>
-            <label class="opcion"><input type="checkbox" name="p10_motivo_no" value="autorizacion"> No tuve autorización o reemplazo en el servicio</label>
-            <label class="opcion"><input type="checkbox" name="p10_motivo_no" value="no_necesito"> No lo necesito o no me interesa</label>
-            <label class="opcion opcion--otro"><input type="checkbox" name="p10_motivo_no" value="otro"> Otro (especificar)
-              <input class="campo" type="text" name="p10_motivo_no_otro" data-otro-texto aria-label="Especificá el motivo" placeholder="¿Cuál?" maxlength="200"></label>
+            <label class="opcion"><input type="radio" name="p08_externas" value="si"> Sí</label>
+            <label class="opcion"><input type="radio" name="p08_externas" value="no"> No</label>
           </div>
         </fieldset>
       </section>
 
-      <!-- ===== BLOQUE 3 · CAPACITACIONES INTERNAS REALIZADAS (P8 = A) ===== -->
-      <section class="seccion" data-mostrar-si="p08_internas=a" aria-labelledby="b3-titulo" hidden>
+      <!-- ===== BLOQUE 3 · CAPACITACIONES INTERNAS REALIZADAS (P7 = A) ===== -->
+      <section class="seccion" data-mostrar-si="p07_internas=a" aria-labelledby="b3-titulo" hidden>
         <div class="seccion__encabezado">
           <span class="seccion__numero">Bloque 3</span>
           <h2 class="titulo-l" id="b3-titulo">Capacitaciones internas que hiciste</h2>
@@ -236,24 +231,24 @@
         <fieldset class="pregunta" data-requerida>
           <legend>¿Cuál fue el motivo principal por el que te anotaste en las capacitaciones internas que hiciste?</legend>
           <div class="opciones">
-            <label class="opcion"><input type="radio" name="p11_motivo_inscripcion" value="interes"> Interés personal o profesional</label>
-            <label class="opcion"><input type="radio" name="p11_motivo_inscripcion" value="necesidad"> Necesidad concreta de mi tarea</label>
-            <label class="opcion"><input type="radio" name="p11_motivo_inscripcion" value="obligatoria"> Obligatoria por normativa (Ley Micaela, Sonia Torres, etc.)</label>
-            <label class="opcion"><input type="radio" name="p11_motivo_inscripcion" value="convocada"> Convocada o indicada por mi área o jefatura</label>
+            <label class="opcion"><input type="radio" name="p09_motivo_inscripcion" value="interes"> Interés personal o profesional</label>
+            <label class="opcion"><input type="radio" name="p09_motivo_inscripcion" value="necesidad"> Necesidad concreta de mi tarea</label>
+            <label class="opcion"><input type="radio" name="p09_motivo_inscripcion" value="obligatoria"> Obligatoria por normativa (Ley Micaela, Sonia Torres, etc.)</label>
+            <label class="opcion"><input type="radio" name="p09_motivo_inscripcion" value="convocada"> Convocada o indicada por mi área o jefatura</label>
             <!-- Solo para planta permanente -->
-            <label class="opcion" data-mostrar-si="p01_contratacion=planta_permanente" hidden><input type="radio" name="p11_motivo_inscripcion" value="puntos_carrera"> Sumar puntos para la carrera administrativa</label>
-            <label class="opcion opcion--otro"><input type="radio" name="p11_motivo_inscripcion" value="otro"> Otro (especificar)
-              <input class="campo" type="text" name="p11_motivo_inscripcion_otro" data-otro-texto aria-label="Especificá el motivo" placeholder="¿Cuál?" maxlength="200"></label>
+            <label class="opcion" data-mostrar-si="p01_contratacion=planta_permanente" hidden><input type="radio" name="p09_motivo_inscripcion" value="puntos_carrera"> Sumar puntos para la carrera administrativa</label>
+            <label class="opcion opcion--otro"><input type="radio" name="p09_motivo_inscripcion" value="otro"> Otro (especificar)
+              <input class="campo" type="text" name="p09_motivo_inscripcion_otro" data-otro-texto aria-label="Especificá el motivo" placeholder="¿Cuál?" maxlength="200"></label>
           </div>
         </fieldset>
 
-        <fieldset class="pregunta" data-tipo="likert" data-escala="aplicacion" data-nombre="p12_aplicacion" data-sin-justificacion data-requerida>
+        <fieldset class="pregunta" data-tipo="likert" data-escala="aplicacion" data-nombre="p10_aplicacion" data-sin-justificacion data-requerida>
           <legend>En general, ¿cuánto pudiste aplicar en tu trabajo lo que aprendiste?</legend>
         </fieldset>
       </section>
 
-      <!-- ===== BLOQUE 4 · CONDICIONES DE APLICACIÓN (P8 = A) ===== -->
-      <section class="seccion" data-mostrar-si="p08_internas=a" aria-labelledby="b4-titulo" hidden>
+      <!-- ===== BLOQUE 4 · CONDICIONES DE APLICACIÓN (P7 = A) ===== -->
+      <section class="seccion" data-mostrar-si="p07_internas=a" aria-labelledby="b4-titulo" hidden>
         <div class="seccion__encabezado">
           <span class="seccion__numero">Bloque 4</span>
           <h2 class="titulo-l" id="b4-titulo">Condiciones de aplicación</h2>
@@ -263,10 +258,9 @@
           <legend>¿Qué condiciones tuviste para aplicar lo aprendido?</legend>
           <p class="pregunta__ayuda">Marcá todas las que correspondan.</p>
           <div class="opciones">
-            <label class="opcion"><input type="checkbox" name="p13_condiciones" value="horario_laboral"> Cursé dentro del horario laboral</label>
-            <label class="opcion"><input type="checkbox" name="p13_condiciones" value="apoyo_jefatura"> Mi jefatura apoyó que lo aplique</label>
-            <label class="opcion"><input type="checkbox" name="p13_condiciones" value="practica"> Tuve oportunidad de practicarlo en mi tarea</label>
-            <label class="opcion"><input type="checkbox" name="p13_condiciones" value="ninguna" data-exclusiva> Ninguna de las anteriores</label>
+            <label class="opcion"><input type="checkbox" name="p11_condiciones" value="apoyo_jefatura"> Mi jefatura apoyó que lo aplique</label>
+            <label class="opcion"><input type="checkbox" name="p11_condiciones" value="practica"> Tuve oportunidad de practicarlo en mi tarea</label>
+            <label class="opcion"><input type="checkbox" name="p11_condiciones" value="ninguna" data-exclusiva> Ninguna de las anteriores</label>
           </div>
         </fieldset>
       </section>
@@ -281,43 +275,64 @@
         <fieldset class="pregunta" data-requerida>
           <legend>¿Tu categoría de planta permanente está comprendida entre la 1 y la 7?</legend>
           <div class="opciones">
-            <label class="opcion"><input type="radio" name="p14_categoria" value="si"> Sí, está entre la 1 y la 7</label>
-            <label class="opcion"><input type="radio" name="p14_categoria" value="no_aplica"> No aplica a mi caso</label>
+            <label class="opcion"><input type="radio" name="p12_categoria" value="si"> Sí, está entre la 1 y la 7</label>
+            <label class="opcion"><input type="radio" name="p12_categoria" value="no_aplica"> No aplica a mi caso</label>
           </div>
         </fieldset>
 
-        <fieldset class="pregunta" data-mostrar-si="p14_categoria=si" data-requerida hidden>
+        <fieldset class="pregunta" data-mostrar-si="p12_categoria=si" data-requerida hidden>
           <legend>¿Conocés cómo funciona el sistema de puntaje de capacitación para la carrera administrativa?</legend>
           <div class="opciones">
-            <label class="opcion"><input type="radio" name="p15_puntaje" value="si"> Sí, lo conozco</label>
-            <label class="opcion"><input type="radio" name="p15_puntaje" value="en_parte"> Lo conozco en parte</label>
-            <label class="opcion"><input type="radio" name="p15_puntaje" value="no"> No lo conozco</label>
+            <label class="opcion"><input type="radio" name="p13_puntaje" value="si"> Sí, lo conozco</label>
+            <label class="opcion"><input type="radio" name="p13_puntaje" value="en_parte"> Lo conozco en parte</label>
+            <label class="opcion"><input type="radio" name="p13_puntaje" value="no"> No lo conozco</label>
           </div>
         </fieldset>
 
-        <!-- Recuadro informativo (no es una pregunta). TEXTO A VALIDAR por Capacitación contra la
-             Ordenanza N° 1232/19 y el Decreto N° 1212/2022, que fijan el puntaje y la promoción. -->
-        <div class="aviso aviso--info" data-mostrar-si="p15_puntaje=no" role="note" hidden>
+        <!-- Recuadro informativo (no es una pregunta), texto de la versión 3.1 del modelo.
+             Regla de la carrera administrativa: Ordenanza N° 1232/19 y Decreto N° 1212/2022 (art. 7°). -->
+        <div class="aviso aviso--info aviso--puntaje" data-mostrar-si="p13_puntaje=no" role="note" hidden>
           <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 17h2v-6h-2zm1-8q.43 0 .71-.29T13 8t-.29-.71T12 7t-.71.29T11 8t.29.71T12 9m0 13q-2.07 0-3.9-.79t-3.17-2.14T2.79 15.9T2 12t.79-3.9t2.14-3.17T8.1 2.79T12 2t3.9.79t3.17 2.14t2.14 3.17T22 12t-.79 3.9t-2.14 3.17t-3.17 2.14T12 22"/></svg>
           <div>
             <p class="aviso__titulo">Cómo funciona</p>
-            <p>Las capacitaciones internas suman puntaje para la carrera administrativa de la planta permanente, según la Ordenanza N° 1232/19 y el Decreto N° 1212/2022, que fijan el puntaje y la promoción. Consultá los detalles en el Departamento de Capacitación.</p>
+            <p>En la carrera administrativa se deben sumar 5 puntos de capacitación por cada año de un período de tres años (por ejemplo, 2026-2027-2028). Si en alguno de esos años no se llega a los 5 puntos, el período no se completa y los puntos de los otros años no alcanzan. Los puntos de un período nuevo tampoco sirven para completar uno vencido. Consultá en Capacitación cómo está tu situación.</p>
+            <p><strong>Artículo 7°.</strong> Acredítase el puntaje por Capacitación Interna y/o Externa, de acuerdo con la siguiente tabla:</p>
+            <div class="tabla-puntaje">
+              <table>
+                <caption>Cursos específicos de capacitación</caption>
+                <thead><tr><th scope="col">Capacitación</th><th scope="col">Con examen</th><th scope="col">Sin examen</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Más de 50 horas</th><td>2,5</td><td>1,5</td></tr>
+                  <tr><th scope="row">Más de 20 y hasta 50 horas</th><td>2</td><td>1,25</td></tr>
+                  <tr><th scope="row">Más de 5 y hasta 20 horas</th><td>1,5</td><td>1</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <caption>Cursos generales de capacitación</caption>
+                <thead><tr><th scope="col">Capacitación</th><th scope="col">Con examen</th><th scope="col">Sin examen</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Más de 50 horas</th><td>1,25</td><td>0,75</td></tr>
+                  <tr><th scope="row">Más de 20 y hasta 50 horas</th><td>1</td><td>0,6</td></tr>
+                  <tr><th scope="row">Más de 5 y hasta 20 horas</th><td>0,75</td><td>0,5</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
-        <fieldset class="pregunta" data-mostrar-si="p14_categoria=si" data-requerida hidden>
+        <fieldset class="pregunta" data-mostrar-si="p12_categoria=si" data-requerida hidden>
           <legend>Si las capacitaciones internas no otorgaran puntos para la carrera administrativa, ¿participarías igualmente?</legend>
           <div class="opciones opciones--2col">
-            <label class="opcion"><input type="radio" name="p16_sin_puntos" value="si"> Sí</label>
-            <label class="opcion"><input type="radio" name="p16_sin_puntos" value="algunas"> Participaría en algunas</label>
-            <label class="opcion"><input type="radio" name="p16_sin_puntos" value="no"> No</label>
-            <label class="opcion"><input type="radio" name="p16_sin_puntos" value="no_se"> No sé</label>
+            <label class="opcion"><input type="radio" name="p14_sin_puntos" value="si"> Sí</label>
+            <label class="opcion"><input type="radio" name="p14_sin_puntos" value="algunas"> Participaría en algunas</label>
+            <label class="opcion"><input type="radio" name="p14_sin_puntos" value="no"> No</label>
+            <label class="opcion"><input type="radio" name="p14_sin_puntos" value="no_se"> No sé</label>
           </div>
         </fieldset>
       </section>
 
-      <!-- ===== BLOQUE 6 · CAPACITACIONES EXTERNAS (P9 = Sí) ===== -->
-      <section class="seccion" data-mostrar-si="p09_externas=si" aria-labelledby="b6-titulo" hidden>
+      <!-- ===== BLOQUE 6 · CAPACITACIONES EXTERNAS (P8 = Sí) ===== -->
+      <section class="seccion" data-mostrar-si="p08_externas=si" aria-labelledby="b6-titulo" hidden>
         <div class="seccion__encabezado">
           <span class="seccion__numero">Bloque 6</span>
           <h2 class="titulo-l" id="b6-titulo">Capacitaciones externas</h2>
@@ -327,13 +342,13 @@
           <legend>¿Por qué recurriste a capacitaciones externas?</legend>
           <p class="pregunta__ayuda">Elegí hasta 2.</p>
           <div class="opciones">
-            <label class="opcion"><input type="checkbox" name="p17_motivo_externas" value="tema"> No encontré el tema en la oferta interna</label>
-            <label class="opcion"><input type="checkbox" name="p17_motivo_externas" value="horario_modalidad"> Los horarios o la modalidad internos no me servían</label>
-            <label class="opcion"><input type="checkbox" name="p17_motivo_externas" value="cupo"> No conseguí cupo</label>
-            <label class="opcion"><input type="checkbox" name="p17_motivo_externas" value="certificacion"> Necesitaba una certificación o título específico</label>
-            <label class="opcion"><input type="checkbox" name="p17_motivo_externas" value="area"> Me las indicó o financió mi área</label>
-            <label class="opcion opcion--otro"><input type="checkbox" name="p17_motivo_externas" value="otro"> Otro (especificar)
-              <input class="campo" type="text" name="p17_motivo_externas_otro" data-otro-texto aria-label="Especificá el motivo" placeholder="¿Cuál?" maxlength="200"></label>
+            <label class="opcion"><input type="checkbox" name="p15_motivo_externas" value="tema"> No encontré el tema en la oferta interna</label>
+            <label class="opcion"><input type="checkbox" name="p15_motivo_externas" value="horario_modalidad"> Los horarios o la modalidad internos no me servían</label>
+            <label class="opcion"><input type="checkbox" name="p15_motivo_externas" value="cupo"> No conseguí cupo</label>
+            <label class="opcion"><input type="checkbox" name="p15_motivo_externas" value="certificacion"> Necesitaba una certificación o título específico</label>
+            <label class="opcion"><input type="checkbox" name="p15_motivo_externas" value="area"> Me las indicó o financió mi área</label>
+            <label class="opcion opcion--otro"><input type="checkbox" name="p15_motivo_externas" value="otro"> Otro (especificar)
+              <input class="campo" type="text" name="p15_motivo_externas_otro" data-otro-texto aria-label="Especificá el motivo" placeholder="¿Cuál?" maxlength="200"></label>
           </div>
         </fieldset>
       </section>
@@ -349,62 +364,62 @@
           <legend>¿Por qué medio te enterás habitualmente de las capacitaciones?</legend>
           <p class="pregunta__ayuda">Elegí hasta 2.</p>
           <div class="opciones opciones--2col">
-            <label class="opcion"><input type="checkbox" name="p18_medios" value="whatsapp"> WhatsApp</label>
-            <label class="opcion"><input type="checkbox" name="p18_medios" value="mail"> Mail institucional</label>
-            <label class="opcion"><input type="checkbox" name="p18_medios" value="jefatura"> Mi jefatura</label>
-            <label class="opcion"><input type="checkbox" name="p18_medios" value="companeros"> Compañeros/as</label>
-            <label class="opcion"><input type="checkbox" name="p18_medios" value="carteleria_redes"> Cartelería o redes</label>
-            <label class="opcion"><input type="checkbox" name="p18_medios" value="no_me_entero" data-exclusiva> No me entero</label>
-            <label class="opcion opcion--otro"><input type="checkbox" name="p18_medios" value="otro"> Otro (especificar)
-              <input class="campo" type="text" name="p18_medios_otro" data-otro-texto aria-label="Especificá el medio" placeholder="¿Cuál?" maxlength="120"></label>
+            <label class="opcion"><input type="checkbox" name="p16_medios" value="whatsapp"> WhatsApp</label>
+            <label class="opcion"><input type="checkbox" name="p16_medios" value="mail"> Mail institucional</label>
+            <label class="opcion"><input type="checkbox" name="p16_medios" value="jefatura"> Mi jefatura</label>
+            <label class="opcion"><input type="checkbox" name="p16_medios" value="companeros"> Compañeros/as</label>
+            <label class="opcion"><input type="checkbox" name="p16_medios" value="carteleria_redes"> Cartelería o redes</label>
+            <label class="opcion"><input type="checkbox" name="p16_medios" value="no_me_entero" data-exclusiva> No me entero</label>
+            <label class="opcion opcion--otro"><input type="checkbox" name="p16_medios" value="otro"> Otro (especificar)
+              <input class="campo" type="text" name="p16_medios_otro" data-otro-texto aria-label="Especificá el medio" placeholder="¿Cuál?" maxlength="120"></label>
           </div>
         </fieldset>
       </section>
 
-      <!-- ===== BLOQUE 8 · VALORACIÓN DE LA OFERTA (P8 = A o B) ===== -->
-      <section class="seccion" data-mostrar-si="p08_internas=a|b" aria-labelledby="b8-titulo" hidden>
+      <!-- ===== BLOQUE 8 · VALORACIÓN DE LA OFERTA (P7 = A o B) ===== -->
+      <section class="seccion" data-mostrar-si="p07_internas=a|b" aria-labelledby="b8-titulo" hidden>
         <div class="seccion__encabezado">
           <span class="seccion__numero">Bloque 8</span>
           <h2 class="titulo-l" id="b8-titulo">Valoración de la oferta interna anual</h2>
         </div>
 
-        <fieldset class="pregunta" data-tipo="likert" data-escala="calidad" data-nombre="p19_valoracion" data-sin-justificacion data-requerida>
+        <fieldset class="pregunta" data-tipo="likert" data-escala="calidad" data-nombre="p17_valoracion" data-sin-justificacion data-requerida>
           <legend>En general, ¿cómo valorás la oferta anual de capacitaciones internas, en cuanto a contenidos, modalidades y posibilidad de aplicarlas?</legend>
         </fieldset>
 
         <!-- Valores de la escala de calidad: 5 Muy buena · 4 Buena · 3 Regular · 2 Mala · 1 Muy mala -->
-        <fieldset class="pregunta" data-mostrar-si="p19_valoracion=3|2|1" data-requerida data-max="3" hidden>
+        <fieldset class="pregunta" data-subpregunta data-mostrar-si="p17_valoracion=3|2|1" data-requerida data-max="3" hidden>
           <legend>¿Qué aspectos te parecieron deficientes?</legend>
           <p class="pregunta__ayuda">Elegí hasta 3.</p>
           <div class="opciones opciones--2col">
-            <label class="opcion"><input type="checkbox" name="p20_deficiencias" value="contenidos"> Contenidos o temas</label>
-            <label class="opcion"><input type="checkbox" name="p20_deficiencias" value="modalidades"> Modalidades (presencial o virtual)</label>
-            <label class="opcion"><input type="checkbox" name="p20_deficiencias" value="duracion"> Duración</label>
-            <label class="opcion"><input type="checkbox" name="p20_deficiencias" value="cupos"> Cupos</label>
-            <label class="opcion"><input type="checkbox" name="p20_deficiencias" value="horarios"> Horarios</label>
-            <label class="opcion"><input type="checkbox" name="p20_deficiencias" value="aplicabilidad"> Aplicabilidad a mi tarea</label>
-            <label class="opcion"><input type="checkbox" name="p20_deficiencias" value="difusion"> Difusión o información</label>
-            <label class="opcion opcion--otro"><input type="checkbox" name="p20_deficiencias" value="otro"> Otro (especificar)
-              <input class="campo" type="text" name="p20_deficiencias_otro" data-otro-texto aria-label="Especificá qué otro aspecto" placeholder="¿Cuál?" maxlength="200"></label>
+            <label class="opcion"><input type="checkbox" name="p17_1_deficiencias" value="contenidos"> Contenidos o temas</label>
+            <label class="opcion"><input type="checkbox" name="p17_1_deficiencias" value="modalidades"> Modalidades (presencial o virtual)</label>
+            <label class="opcion"><input type="checkbox" name="p17_1_deficiencias" value="duracion"> Duración</label>
+            <label class="opcion"><input type="checkbox" name="p17_1_deficiencias" value="cupos"> Cupos</label>
+            <label class="opcion"><input type="checkbox" name="p17_1_deficiencias" value="horarios"> Horarios</label>
+            <label class="opcion"><input type="checkbox" name="p17_1_deficiencias" value="aplicabilidad"> Aplicabilidad a mi tarea</label>
+            <label class="opcion"><input type="checkbox" name="p17_1_deficiencias" value="difusion"> Difusión o información</label>
+            <label class="opcion opcion--otro"><input type="checkbox" name="p17_1_deficiencias" value="otro"> Otro (especificar)
+              <input class="campo" type="text" name="p17_1_deficiencias_otro" data-otro-texto aria-label="Especificá qué otro aspecto" placeholder="¿Cuál?" maxlength="200"></label>
           </div>
         </fieldset>
 
-        <fieldset class="pregunta" data-tipo="likert" data-escala="acuerdo-total" data-nombre="p21_cobertura" data-sin-justificacion data-requerida>
+        <fieldset class="pregunta" data-tipo="likert" data-escala="acuerdo-total" data-nombre="p18_cobertura" data-sin-justificacion data-requerida>
           <legend>«La oferta interna cubre lo que necesito para mi puesto.»</legend>
         </fieldset>
 
         <!-- Valores de la escala de acuerdo: 5 Totalmente de acuerdo … 2 En desacuerdo · 1 Totalmente en desacuerdo -->
-        <fieldset class="pregunta" data-mostrar-si="p21_cobertura=2|1" data-requerida data-max="2" hidden>
+        <fieldset class="pregunta" data-subpregunta data-mostrar-si="p18_cobertura=2|1" data-requerida data-max="2" hidden>
           <legend>¿Qué te falta en la oferta?</legend>
           <p class="pregunta__ayuda">Elegí hasta 2.</p>
           <div class="opciones">
-            <label class="opcion"><input type="checkbox" name="p22_faltantes" value="temas_area"> Temas de mi área o especialidad</label>
-            <label class="opcion"><input type="checkbox" name="p22_faltantes" value="nivel"> Nivel (muy básico o muy avanzado)</label>
-            <label class="opcion"><input type="checkbox" name="p22_faltantes" value="horarios"> Horarios que pueda cumplir</label>
-            <label class="opcion"><input type="checkbox" name="p22_faltantes" value="modalidad"> Una modalidad que me sirva</label>
-            <label class="opcion"><input type="checkbox" name="p22_faltantes" value="cupos"> Más cupos</label>
-            <label class="opcion opcion--otro"><input type="checkbox" name="p22_faltantes" value="otro"> Otro (especificar)
-              <input class="campo" type="text" name="p22_faltantes_otro" data-otro-texto aria-label="Especificá qué te falta" placeholder="¿Qué?" maxlength="200"></label>
+            <label class="opcion"><input type="checkbox" name="p18_1_faltantes" value="temas_area"> Temas de mi área o especialidad</label>
+            <label class="opcion"><input type="checkbox" name="p18_1_faltantes" value="nivel"> Nivel (muy básico o muy avanzado)</label>
+            <label class="opcion"><input type="checkbox" name="p18_1_faltantes" value="horarios"> Horarios que pueda cumplir</label>
+            <label class="opcion"><input type="checkbox" name="p18_1_faltantes" value="modalidad"> Una modalidad que me sirva</label>
+            <label class="opcion"><input type="checkbox" name="p18_1_faltantes" value="cupos"> Más cupos</label>
+            <label class="opcion opcion--otro"><input type="checkbox" name="p18_1_faltantes" value="otro"> Otro (especificar)
+              <input class="campo" type="text" name="p18_1_faltantes_otro" data-otro-texto aria-label="Especificá qué te falta" placeholder="¿Qué?" maxlength="200"></label>
           </div>
         </fieldset>
       </section>
@@ -417,17 +432,25 @@
         </div>
 
         <fieldset class="pregunta pregunta--catalogo" data-requerida data-max="3">
-          <legend>Elegí hasta 3 temas que te gustaría que se dicten en <span data-anio-siguiente>2027</span></legend>
-          <div class="opciones catalogo" data-catalogo="p23_temas"></div>
+          <legend>Elegí hasta 3 temas en los que necesitás capacitarte en <span data-anio-siguiente>2027</span></legend>
+          <div class="opciones catalogo" data-catalogo="p19_temas"></div>
+        </fieldset>
+
+        <!-- 19.1: solo si en la 19 eligió E1.1 (capacitaciones específicas) -->
+        <fieldset class="pregunta" data-subpregunta data-mostrar-si="p19_temas=E1.1" data-requerida data-tipo-texto="Texto breve, hasta 3 capacitaciones" hidden>
+          <legend>¿En qué necesitás capacitarte? Detallá la capacitación específica (hasta 3)</legend>
+          <p class="pregunta__ayuda">Una línea por capacitación. Ej.: manipulación de alimentos, manejo defensivo, trabajo en altura.</p>
+          <div class="lista-textos" id="lista-19-1"></div>
+          <button type="button" class="boton boton--secundario boton--chico lista-textos__agregar" id="agregar-19-1">+ Agregar otra</button>
         </fieldset>
 
         <fieldset class="pregunta" data-requerida>
           <legend>¿Qué modalidad preferís?</legend>
           <div class="opciones opciones--2col">
-            <label class="opcion"><input type="radio" name="p24_modalidad" value="presencial"> Presencial</label>
-            <label class="opcion"><input type="radio" name="p24_modalidad" value="virtual"> Virtual</label>
-            <label class="opcion"><input type="radio" name="p24_modalidad" value="semipresencial"> Semipresencial</label>
-            <label class="opcion"><input type="radio" name="p24_modalidad" value="indistinto"> Indistinto</label>
+            <label class="opcion"><input type="radio" name="p20_modalidad" value="presencial"> Presencial</label>
+            <label class="opcion"><input type="radio" name="p20_modalidad" value="virtual"> Virtual</label>
+            <label class="opcion"><input type="radio" name="p20_modalidad" value="semipresencial"> Semipresencial</label>
+            <label class="opcion"><input type="radio" name="p20_modalidad" value="indistinto"> Indistinto</label>
           </div>
         </fieldset>
       </section>
@@ -439,11 +462,11 @@
           <h2 class="titulo-l" id="b10-titulo">Comentario final</h2>
         </div>
 
-        <!-- Obligatoria solo si la valoración (P19) fue Regular, Mala o Muy mala -->
-        <div class="pregunta" data-requerida-si="p19_valoracion=3|2|1">
-          <label class="pregunta__enunciado" for="p25">¿Querés agregar algún comentario o sugerencia?</label>
+        <!-- Obligatoria solo si la valoración (P17) fue Regular, Mala o Muy mala -->
+        <div class="pregunta" data-requerida-si="p17_valoracion=3|2|1">
+          <label class="pregunta__enunciado" for="p21">¿Querés agregar algún comentario o sugerencia?</label>
           <p class="pregunta__ayuda">Si valoraste la oferta como regular o peor, contanos por qué. No incluyas nombres ni datos personales.</p>
-          <textarea class="campo" id="p25" name="p25_comentario" rows="4" maxlength="1000" placeholder="Escribí tu comentario o sugerencia aquí"></textarea>
+          <textarea class="campo" id="p21" name="p21_comentario" rows="4" maxlength="1000" placeholder="Escribí tu comentario o sugerencia aquí"></textarea>
           <div class="contador" aria-live="polite"></div>
         </div>
       </section>
