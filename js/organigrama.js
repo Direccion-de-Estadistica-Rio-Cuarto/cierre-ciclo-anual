@@ -2493,6 +2493,17 @@ window.ORGANIGRAMA = [
       "Organismo"
      ]
     ]
+   },
+   {
+    "nombre": "EMOS",
+    "secretaria": "EMOS",
+    "nivel": "Organismo",
+    "areas": [
+     [
+      "EMOS",
+      "Organismo"
+     ]
+    ]
    }
   ]
  }

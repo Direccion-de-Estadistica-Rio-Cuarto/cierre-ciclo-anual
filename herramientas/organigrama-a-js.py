@@ -180,6 +180,17 @@ for g in grupos:
         # La propia Secretaría/Subsecretaría/organismo va primera (para quien la conduce)
         u['areas'] = [[u['nombre'], u['nivel']]] + [[a[0], a[1]] for a in u['areas']]
 
+# Organismos que no figuran en el Excel y se agregan a mano (al final del grupo)
+ORGANISMOS_EXTRA = ['EMOS']
+otros = next((g for g in grupos if g['grupo'] == 'Otros organismos municipales'), None)
+if otros is None:
+    otros = {'grupo': 'Otros organismos municipales', 'unidades': []}
+    grupos.append(otros)
+for nombre in ORGANISMOS_EXTRA:
+    if not any(u['nombre'] == nombre for u in otros['unidades']):
+        otros['unidades'].append({'nombre': nombre, 'secretaria': nombre, 'nivel': 'Organismo',
+                                  'areas': [[nombre, 'Organismo']]})
+
 total = sum(len(u['areas']) for g in grupos for u in g['unidades'])
 js = ('/* organigrama.js — GENERADO con herramientas/organigrama-a-js.py a partir del\n'
       '   organigrama en Excel. No editar a mano: regenerar si cambia el organigrama.\n'
